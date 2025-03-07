@@ -1,12 +1,14 @@
 package games.polyclub.lib.klf
 
+import org.slf4j.LoggerFactory
 import kotlin.reflect.KClass
 
 @JvmInline
-value class KotlinLoggerSLF4J(val parent: KotlinInlineLogger): KotlinLogger {
-    constructor(native: NativeLogger): this(KotlinInlineLogger(native))
-    constructor(name: String): this(KotlinInlineLogger(name))
-    constructor(kClass: KClass<*>): this(KotlinInlineLogger(kClass))
+value class KotlinLoggerSLF4J(val native: NativeLogger): KotlinLogger {
+    constructor(name: String): this(LoggerFactory.getLogger(name))
+    constructor(kClass: KClass<*>): this(LoggerFactory.getLogger(kClass.java))
+
+    val parent get() = KotlinInlineLogger(native)
 
     override fun log(level: LogLevel, e: Throwable?, message: () -> String) =
         parent.log(level, e, message)

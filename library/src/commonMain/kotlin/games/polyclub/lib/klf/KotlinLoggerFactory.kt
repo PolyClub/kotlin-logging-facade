@@ -7,10 +7,3 @@ import kotlin.reflect.KClass
 expect fun KotlinLogger(name: String): KotlinLogger
 expect fun KotlinInlineLogger(name: String): KotlinInlineLogger
 
-fun KotlinLogger(kClass: KClass<*>): KotlinLogger {
-    return KotlinLogger(kClass.qualifiedName ?: "APP")
-}
-
-fun KotlinInlineLogger(kClass: KClass<*>): KotlinInlineLogger {
-    return KotlinInlineLogger(kClass.qualifiedName ?: "APP")
-}
