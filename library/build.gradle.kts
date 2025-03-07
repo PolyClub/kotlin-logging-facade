@@ -8,8 +8,8 @@ plugins {
     `maven-publish`
 }
 
-group = "io.github.kotlin"
-version = "1.0.0"
+group = "games.polyclub.lib"
+version = "1.0.1"
 
 kotlin {
     jvm()
