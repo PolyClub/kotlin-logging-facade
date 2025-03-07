@@ -9,6 +9,9 @@ value class KotlinLoggerSLF4J(val native: NativeLogger): KotlinLogger {
     constructor(kClass: KClass<*>): this(LoggerFactory.getLogger(kClass.java))
 
     val parent get() = KotlinInlineLogger(native)
+    override fun isEnabled(level: LogLevel): Boolean {
+        return parent.isEnabled(level)
+    }
 
     override fun log(level: LogLevel, e: Throwable?, message: () -> String) =
         parent.log(level, e, message)

@@ -3,6 +3,10 @@ package games.polyclub.lib.klf
 import kotlin.js.Date
 
 class KotlinLoggerSimple(val name: String): KotlinLogger {
+    override fun isEnabled(level: LogLevel): Boolean {
+        return true
+    }
+
     override fun log(level: LogLevel, e: Throwable?, message: () -> String) {
         val d = Date()
         val timestamp =

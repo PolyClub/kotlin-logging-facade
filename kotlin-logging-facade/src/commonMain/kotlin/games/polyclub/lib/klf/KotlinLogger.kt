@@ -1,6 +1,8 @@
 package games.polyclub.lib.klf
 
 interface KotlinLogger {
+    fun isEnabled(level: LogLevel): Boolean
+
     fun log(level: LogLevel, e: Throwable? = null, message: () -> String)
 
     fun finest(e: Throwable? = null, message: () -> String) =
@@ -18,8 +20,14 @@ interface KotlinLogger {
     fun info(e: Throwable? = null, message: () -> String) =
         log(LogLevel.INFO, e, message)
 
+    fun warn(e: Throwable? = null, message: () -> String) =
+        warning(e, message)
+
     fun warning(e: Throwable? = null, message: () -> String) =
         log(LogLevel.WARNING, e, message)
+
+    fun error(e: Throwable? = null, message: () -> String) =
+        severe(e, message)
 
     fun severe(e: Throwable? = null, message: () -> String) =
         log(LogLevel.SEVERE, e, message)

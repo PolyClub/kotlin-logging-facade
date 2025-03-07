@@ -13,6 +13,10 @@ value class KotlinLoggerJavaLogger(val parent: Logger): KotlinLogger {
         parent.log(level, e, toSupplier(message))
     }
 
+    override fun isEnabled(level: LogLevel): Boolean {
+        return parent.isLoggable(level.toJavaLogging())
+    }
+
     override fun log(level: LogLevel, e: Throwable?, message: () -> String) {
         parent.log(level.toJavaLogging(), e, toSupplier(message))
     }
