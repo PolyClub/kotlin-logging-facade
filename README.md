@@ -25,7 +25,7 @@ To include KLF in your project, you can choose between GitHub Packages or JitPac
    repositories {
        mavenCentral()
        maven {
-           url = uri("https://maven.pkg.github.com/GameModsBR/kotlin-logging-facade")
+           url = uri("https://maven.pkg.github.com/PolyClub/kotlin-logging-facade")
            credentials {
                username = project.findProperty("gpr.user") as String? ?: System.getenv("GITHUB_ACTOR")
                password = project.findProperty("gpr.token") as String? ?: System.getenv("GITHUB_TOKEN")
@@ -44,10 +44,10 @@ To include KLF in your project, you can choose between GitHub Packages or JitPac
 
    Replace `1.0.0` with the desired version.
    
-   Latest version: https://github.com/GameModsBR/kotlin-logging-facade/packages/2428823
+   Latest version: https://github.com/PolyClub/kotlin-logging-facade/packages/2428823
 
 ### Using JitPack
-Check out: https://jitpack.io/#GameModsBR/kotlin-logging-facade
+Check out: https://jitpack.io/#PolyClub/kotlin-logging-facade
 
 1. **Add JitPack repository to your `build.gradle.kts`:**
 
@@ -62,13 +62,13 @@ Check out: https://jitpack.io/#GameModsBR/kotlin-logging-facade
 
    ```kotlin
    dependencies {
-       implementation("com.github.GameModsBR.kotlin-logging-facade:kotlin-logging-facade:main-SNAPSHOT")
+       implementation("com.github.PolyClub.kotlin-logging-facade:kotlin-logging-facade:main-SNAPSHOT")
    }
    ```
 
    Note: Snapshots are available via JitPack with the `main-SNAPSHOT` tag, representing the latest development version.
 
-   Other tags can be used, see all available tags at: https://github.com/GameModsBR/kotlin-logging-facade/tags
+   Other tags can be used, see all available tags at: https://github.com/PolyClub/kotlin-logging-facade/tags
 
 ## Usage
 
@@ -149,11 +149,11 @@ KLF is licensed under the Apache License 2.0. See the [LICENSE](LICENSE) file fo
 
 ## Contributing
 
-Contributions are welcome! Please fork the repository and submit pull requests. Ensure that your code adheres to the project's coding standards and includes appropriate tests. For more details, refer to the [contributing guidelines](CONTRIBUTING.md).
+Contributions are welcome! Please fork the repository and submit pull requests. Ensure that your code adheres to the project's coding standards and includes appropriate tests.
 
 ## Issues
 
-For bug reports, feature requests, or general inquiries, please open an issue on the [GitHub repository](https://github.com/GameModsBR/kotlin-logging-facade/issues).
+For bug reports, feature requests, or general inquiries, please open an issue on the [GitHub repository](https://github.com/PolyClub/kotlin-logging-facade/issues).
 
 ## Acknowledgments
 

@@ -60,7 +60,7 @@ publishing {
             if (!isSnapshot) {
                 maven {
                     name = "GitHubPackages"
-                    url = uri("https://maven.pkg.github.com/GameModsBR/kotlin-logging-facade")
+                    url = uri("https://maven.pkg.github.com/PolyClub/kotlin-logging-facade")
                     credentials(PasswordCredentials::class) {
                         username = ghUser
                         password = ghToken
@@ -69,7 +69,7 @@ publishing {
             }
 
             maven {
-                name = "GameModsNexus"
+                name = "PolyClubNexus"
                 url = uri((if (isSnapshot) pcNexusSnapshotUrl else pcNexusReleaseUrl) ?: "")
                 credentials(PasswordCredentials::class) {
                     username = pcNexusUser
