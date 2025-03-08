@@ -70,10 +70,10 @@ publishing {
 
             maven {
                 name = "GameModsNexus"
-                url = uri((if (isSnapshot) polyclubNexusSnapshotUrl else polyclubNexusReleaseUrl) ?: "")
+                url = uri((if (isSnapshot) pcNexusSnapshotUrl else pcNexusReleaseUrl) ?: "")
                 credentials(PasswordCredentials::class) {
-                    username = polyclubNexusUser
-                    password = polyclubNexusPassword
+                    username = pcNexusUser
+                    password = pcNexusPassword
                 }
             }
         }
