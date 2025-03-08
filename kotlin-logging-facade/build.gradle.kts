@@ -4,18 +4,23 @@ plugins {
 }
 
 group = "games.polyclub.lib"
-version = "2.0.0"
+version = "2.0.1-SNAPSHOT"
 
 val polyclubNexusReleaseUrl: String? by rootProject
 val polyclubNexusSnapshotUrl: String? by rootProject
 val polyclubNexusUser: String? by rootProject
 val polyclubNexusPassword: String? by rootProject
 
+val pcNexusReleaseUrl = polyclubNexusReleaseUrl ?: System.getenv("NEXUS_RELEASE")
+val pcNexusSnapshotUrl = polyclubNexusSnapshotUrl ?: System.getenv("NEXUS_SNAPSHOT")
+val pcNexusUser = polyclubNexusUser ?: System.getenv("NEXUS_USER")
+val pcNexusPassword = polyclubNexusPassword ?: System.getenv("NEXUS_PASSWORD")
+
 val githubUser: String? by project
 val githubClassicToken: String? by project
 
-val ghUser = githubUser ?: project.findProperty("gpr.user") as String? ?: System.getenv("GITHUB_ACTOR")
-val ghToken = githubClassicToken ?: project.findProperty("gpr.key") as String? ?: System.getenv("GITHUB_TOKEN")
+val ghUser = githubUser ?: System.getenv("GITHUB_ACTOR")
+val ghToken = githubClassicToken ?: System.getenv("GITHUB_TOKEN")
 
 kotlin {
     jvm()
@@ -30,7 +35,7 @@ kotlin {
 
         val jvmMain by getting {
             dependencies {
-                implementation("org.slf4j:slf4j-api:2.0.17")
+                implementation(libs.slf4j.api)
             }
         }
     }

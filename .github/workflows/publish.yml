@@ -10,8 +10,8 @@
 name: Publish package to GitHub Packages
 on:
   push:
-    tags:
-      - 'v[0-9]+.*'
+    branches:
+      - 'main'
 jobs:
   publish:
     runs-on: ubuntu-latest
