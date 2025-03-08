@@ -1,5 +1,4 @@
 # Kotlin Logging Facade (KLF) <img src="https://upload.wikimedia.org/wikipedia/commons/0/06/Kotlin_Icon.svg" width="30">  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6a/JavaScript-logo.png" width="30">  <img src="https://upload.wikimedia.org/wikipedia/commons/1/18/OpenJDK_logo.svg" width="80">
-[![ver](https://img.shields.io/maven-central/v/com.diamondedge/logging)](https://repo1.maven.org/maven2/com/diamondedge/logging/)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.1.10-blue.svg?logo=kotlin)](http://kotlinlang.org)
 ![kmm](https://img.shields.io/badge/Multiplatform-JS%20JVM-blue)
 [![License](https://img.shields.io/badge/License-Apache--2.0-blue)](http://www.apache.org/licenses/LICENSE-2.0)
@@ -48,6 +47,7 @@ To include KLF in your project, you can choose between GitHub Packages or JitPac
    Latest version: https://github.com/GameModsBR/kotlin-logging-facade/packages/2428823
 
 ### Using JitPack
+Check out: https://jitpack.io/#GameModsBR/kotlin-logging-facade
 
 1. **Add JitPack repository to your `build.gradle.kts`:**
 
