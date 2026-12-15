@@ -1,6 +1,10 @@
-name: Pull Request CI
+name: CI
 
-on: pull_request
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [main]
 
 permissions:
   contents: read
@@ -20,3 +24,16 @@ jobs:
       - uses: gradle/actions/setup-gradle@af1da67850ed9a4cedd57bfd976089dd991e2582 # v4.0.0
       - name: Build and test
         run: ./gradlew build --no-daemon
+
+      - name: Verify Maven publications locally
+        if: github.event_name == 'pull_request'
+        run: ./gradlew publishToMavenLocal -Dmaven.repo.local="$RUNNER_TEMP/maven" --no-daemon
+
+      - name: Publish to Nexus
+        if: success() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: ./gradlew publishAllPublicationsToPolyClubNexusRepository --no-daemon
+        env:
+          NEXUS_RELEASE: ${{ secrets.NEXUS_RELEASE }}
+          NEXUS_SNAPSHOT: ${{ secrets.NEXUS_SNAPSHOT }}
+          NEXUS_USER: ${{ secrets.NEXUS_USER }}
+          NEXUS_PASSWORD: ${{ secrets.NEXUS_PASSWORD }}
