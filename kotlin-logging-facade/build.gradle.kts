@@ -94,7 +94,8 @@ publishing {
 
             maven {
                 name = "PolyClubNexus"
-                url = uri((if (isSnapshot) pcNexusSnapshotUrl else pcNexusReleaseUrl) ?: "")
+                val target = if (isSnapshot) pcNexusSnapshotUrl else pcNexusReleaseUrl
+                if (target != null) url = uri(target)
                 credentials(PasswordCredentials::class) {
                     username = pcNexusUser
                     password = pcNexusPassword
