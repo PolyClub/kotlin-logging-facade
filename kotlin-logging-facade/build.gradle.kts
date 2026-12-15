@@ -7,7 +7,7 @@ plugins {
 }
 
 group = "games.polyclub.lib"
-version = "2.0.1-SNAPSHOT"
+version = "2.1.0-SNAPSHOT"
 
 val polyclubNexusReleaseUrl: String? by rootProject
 val polyclubNexusSnapshotUrl: String? by rootProject
@@ -94,8 +94,7 @@ publishing {
 
             maven {
                 name = "PolyClubNexus"
-                val target = if (isSnapshot) pcNexusSnapshotUrl else pcNexusReleaseUrl
-                if (target != null) url = uri(target)
+                url = uri((if (isSnapshot) pcNexusSnapshotUrl else pcNexusReleaseUrl) ?: "")
                 credentials(PasswordCredentials::class) {
                     username = pcNexusUser
                     password = pcNexusPassword
