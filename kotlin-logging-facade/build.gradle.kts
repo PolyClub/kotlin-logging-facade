@@ -1,3 +1,6 @@
+import org.gradle.api.attributes.java.TargetJvmVersion
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
     `maven-publish`
@@ -23,7 +26,15 @@ val ghUser = githubUser ?: System.getenv("GITHUB_ACTOR")
 val ghToken = githubClassicToken ?: System.getenv("GITHUB_TOKEN")
 
 kotlin {
-    jvm()
+    jvm {
+        attributes.attribute(TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE, 8)
+        compilerOptions {
+            jvmTarget.set(JvmTarget.JVM_1_8)
+            if (JavaVersion.current().isJava9Compatible) {
+                freeCompilerArgs.add("-Xjdk-release=8")
+            }
+        }
+    }
     js(IR)
 
     sourceSets {
@@ -38,6 +49,19 @@ kotlin {
                 implementation(libs.slf4j.api)
             }
         }
+    }
+}
+
+plugins.withId("java-base") {
+    extensions.configure<JavaPluginExtension> {
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
+    }
+}
+
+tasks.withType<JavaCompile>().configureEach {
+    if (JavaVersion.current().isJava9Compatible) {
+        options.release.set(8)
     }
 }
 
