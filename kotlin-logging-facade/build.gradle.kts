@@ -7,7 +7,7 @@ plugins {
 }
 
 group = "games.polyclub.lib"
-version = "2.0.1-SNAPSHOT"
+version = "2.1.0-SNAPSHOT"
 
 val polyclubNexusReleaseUrl: String? by rootProject
 val polyclubNexusSnapshotUrl: String? by rootProject
@@ -77,6 +77,15 @@ kotlin {
     }
 }
 
+tasks.withType<Test>().configureEach {
+    // Run the tests on a JDK 8 toolchain when -PtestOnJava8 is set (see the CI workflow).
+    if (providers.gradleProperty("testOnJava8").isPresent) {
+        javaLauncher.set(javaToolchains.launcherFor {
+            languageVersion.set(JavaLanguageVersion.of(8))
+        })
+    }
+}
+
 publishing {
     publications {
         repositories {
@@ -94,8 +103,11 @@ publishing {
 
             maven {
                 name = "PolyClubNexus"
-                val target = if (isSnapshot) pcNexusSnapshotUrl else pcNexusReleaseUrl
-                if (target != null) url = uri(target)
+                // Only set the URL when it is configured; Gradle 9 rejects an empty URI (e.g. on CI without secrets).
+                val nexusUrl = if (isSnapshot) pcNexusSnapshotUrl else pcNexusReleaseUrl
+                if (!nexusUrl.isNullOrBlank()) {
+                    url = uri(nexusUrl)
+                }
                 credentials(PasswordCredentials::class) {
                     username = pcNexusUser
                     password = pcNexusPassword
