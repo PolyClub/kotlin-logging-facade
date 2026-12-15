@@ -77,6 +77,15 @@ kotlin {
     }
 }
 
+tasks.withType<Test>().configureEach {
+    // Run the tests on a JDK 8 toolchain when -PtestOnJava8 is set (see the CI workflow).
+    if (providers.gradleProperty("testOnJava8").isPresent) {
+        javaLauncher.set(javaToolchains.launcherFor {
+            languageVersion.set(JavaLanguageVersion.of(8))
+        })
+    }
+}
+
 publishing {
     publications {
         repositories {

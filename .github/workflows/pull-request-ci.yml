@@ -11,19 +11,29 @@ permissions:
 
 jobs:
   build:
-    name: Build and test (Java 8)
+    name: Build and test (Gradle on JDK 21, tests on JDK 8)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      # JDK 8 is only used to run the tests (see -PtestOnJava8 in build.gradle.kts).
       - uses: actions/setup-java@v4
+        id: java8
         with:
           distribution: temurin
           java-version: '8'
+      # Gradle 9 needs JDK 17+ to start. This must stay after the JDK 8 step:
+      # setup-java sets JAVA_HOME to the last JDK it installs, which runs Gradle.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
       - uses: gradle/actions/setup-gradle@af1da67850ed9a4cedd57bfd976089dd991e2582 # v4.0.0
       - name: Build and test
-        run: ./gradlew build --no-daemon
+        run: ./gradlew build --no-daemon -PtestOnJava8 -Porg.gradle.java.installations.fromEnv=JAVA8_HOME
+        env:
+          JAVA8_HOME: ${{ steps.java8.outputs.path }}
 
       - name: Verify Maven publications locally
         if: github.event_name == 'pull_request'
