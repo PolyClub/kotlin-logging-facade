@@ -103,7 +103,11 @@ publishing {
 
             maven {
                 name = "PolyClubNexus"
-                url = uri((if (isSnapshot) pcNexusSnapshotUrl else pcNexusReleaseUrl) ?: "")
+                // Only set the URL when it is configured; Gradle 9 rejects an empty URI (e.g. on CI without secrets).
+                val nexusUrl = if (isSnapshot) pcNexusSnapshotUrl else pcNexusReleaseUrl
+                if (!nexusUrl.isNullOrBlank()) {
+                    url = uri(nexusUrl)
+                }
                 credentials(PasswordCredentials::class) {
                     username = pcNexusUser
                     password = pcNexusPassword
