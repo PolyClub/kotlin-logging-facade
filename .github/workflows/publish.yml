@@ -1,34 +1,30 @@
-# This workflow uses actions that are not certified by GitHub.
-# They are provided by a third-party and are governed by
-# separate terms of service, privacy policy, and support
-# documentation.
+name: Publish
 
-# GitHub recommends pinning actions to a commit SHA.
-# To get a newer version, you will need to update the SHA.
-# You can also reference a tag or branch, but the action may change without warning.
-
-name: Publish package to GitHub Packages
 on:
+  workflow_dispatch:
   push:
-    branches:
-      - 'main'
+    branches: [main]
+
+permissions:
+  contents: read
+  packages: write
+
 jobs:
   publish:
+    name: Publish to GitHub Packages and PolyClub Nexus
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      packages: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      # Gradle 9 needs JDK 17+ to start. The Java 8 bytecode comes from options.release in build.gradle.kts.
       - uses: actions/setup-java@v4
         with:
-          java-version: '8'
-          distribution: 'temurin'
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@af1da67850ed9a4cedd57bfd976089dd991e2582 # v4.0.0
-
-      - name: Publish package
-        run: ./gradlew publish
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@af1da67850ed9a4cedd57bfd976089dd991e2582 # v4.0.0
+      - name: Publish
+        run: ./gradlew publish --no-daemon
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NEXUS_RELEASE: ${{ secrets.NEXUS_RELEASE }}
