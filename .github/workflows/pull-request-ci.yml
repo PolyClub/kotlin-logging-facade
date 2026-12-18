@@ -31,6 +31,6 @@ jobs:
           java-version: '21'
       - uses: gradle/actions/setup-gradle@af1da67850ed9a4cedd57bfd976089dd991e2582 # v4.0.0
       - name: Build and test
-        run: ./gradlew build --no-daemon -PtestOnJava8 -Porg.gradle.java.installations.fromEnv=JAVA8_HOME
+        run: ./gradlew build --no-daemon -PtestOnJava8 -Dorg.gradle.java.installations.fromEnv=JAVA8_HOME
         env:
           JAVA8_HOME: ${{ steps.java8.outputs.path }}
