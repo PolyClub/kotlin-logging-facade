@@ -35,7 +35,9 @@ kotlin {
             }
         }
     }
-    js(IR)
+    js(IR) {
+        nodejs()
+    }
 
     sourceSets {
         val commonTest by getting {
@@ -47,6 +49,12 @@ kotlin {
         val jvmMain by getting {
             dependencies {
                 implementation(libs.slf4j.api)
+            }
+        }
+
+        val jvmTest by getting {
+            dependencies {
+                implementation(libs.slf4j.jdk14)
             }
         }
     }

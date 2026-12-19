@@ -5,6 +5,7 @@ import java.lang.reflect.Proxy
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertSame
 import kotlin.test.assertTrue
 
 /**
@@ -106,5 +107,75 @@ class KotlinLoggerSLF4JTest {
         assertTrue(infoEnabled)
         assertFalse(fineEnabled)
         assertFalse(severeEnabled)
+    }
+
+    @Test
+    fun finerAndConfigMapToTraceAndDebug() {
+        // Arrange
+        val backend = RecordingSlf4j(RecordingSlf4j.ALL_ENABLED)
+        val log = KotlinLoggerSLF4J(backend.logger)
+
+        // Act
+        log.finer { "a" }
+        log.config { "b" }
+
+        // Assert
+        assertEquals(listOf("trace:a", "debug:b"), backend.calls.map { "${it.method}:${it.message}" })
+    }
+
+    @Test
+    fun logByLevelDelegatesEveryLevel() {
+        // Arrange
+        val backend = RecordingSlf4j(RecordingSlf4j.ALL_ENABLED)
+        val log = KotlinLoggerSLF4J(backend.logger)
+
+        // Act
+        LogLevel.values().forEach { level -> log.log(level) { level.name } }
+
+        // Assert
+        assertEquals(
+            listOf("trace", "trace", "debug", "debug", "info", "warn", "error", "error", "error"),
+            backend.calls.map { it.method },
+        )
+        assertEquals(LogLevel.values().map { it.name }, backend.calls.map { it.message })
+    }
+
+    @Test
+    fun throwableReachesTheBackend() {
+        // Arrange
+        val backend = RecordingSlf4j(RecordingSlf4j.ALL_ENABLED)
+        val log = KotlinLoggerSLF4J(backend.logger)
+        val cause = IllegalStateException("boom")
+
+        // Act
+        log.finest(cause) { "t" }
+        log.finer(cause) { "t" }
+        log.fine(cause) { "t" }
+        log.config(cause) { "t" }
+        log.info(cause) { "t" }
+        log.warning(cause) { "t" }
+        log.severe(cause) { "t" }
+        log.critical(cause) { "t" }
+        log.fatal(cause) { "t" }
+
+        // Assert
+        assertEquals(9, backend.calls.size)
+        backend.calls.forEach { assertSame(cause, it.throwable) }
+    }
+
+    @Test
+    fun isEnabledMapsEveryLevel() {
+        // Arrange
+        val backend = RecordingSlf4j(setOf("isTraceEnabled", "isErrorEnabled"))
+        val log = KotlinLoggerSLF4J(backend.logger)
+
+        // Act
+        val enabled = LogLevel.values().filter { log.isEnabled(it) }
+
+        // Assert
+        assertEquals(
+            listOf(LogLevel.FINEST, LogLevel.FINER, LogLevel.SEVERE, LogLevel.CRITICAL, LogLevel.FATAL),
+            enabled,
+        )
     }
 }

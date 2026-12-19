@@ -14,7 +14,8 @@ class KotlinLoggerSimple(val name: String): KotlinLogger {
                 d3(d.getMilliseconds())
             }"
         val str = if (name.isEmpty()) "$level:" else "$level/$name:"
-        val line = "$timestamp $str"
+        val header = "$timestamp $str ${message()}"
+        val line = if (e == null) header else "$header\n${e.stackTraceToString()}"
         when (level) {
             LogLevel.FINEST, LogLevel.FINER, LogLevel.FINE, LogLevel.CONFIG -> console.log(line)
             LogLevel.INFO -> console.info(line)

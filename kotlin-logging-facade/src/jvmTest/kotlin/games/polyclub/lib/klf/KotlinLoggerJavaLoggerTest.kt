@@ -146,4 +146,69 @@ class KotlinLoggerJavaLoggerTest {
         // Assert
         assertEquals(expectedName, log.parent.name)
     }
+
+    @Test
+    fun logByLevelMapsEveryLevelToJavaLogging() {
+        // Arrange
+        val log = KotlinLoggerJavaLogger(loggerName)
+
+        // Act
+        LogLevel.values().forEach { level -> log.log(level, null) { level.name } }
+
+        // Assert
+        assertEquals(
+            LogLevel.values().map { it.toJavaLogging() to it.name },
+            records.map { it.level to it.message },
+        )
+    }
+
+    @Test
+    fun logByLevelPassesTheThrowable() {
+        // Arrange
+        val log = KotlinLoggerJavaLogger(loggerName)
+        val cause = IllegalStateException("boom")
+
+        // Act
+        log.log(LogLevel.FATAL, cause) { "fatal failure" }
+
+        // Assert
+        assertSame(cause, records.single().thrown)
+    }
+
+    @Test
+    fun isEnabledMapsEveryLevelToJavaLogging() {
+        // Arrange
+        julLogger.level = Level.CONFIG
+        val log = KotlinLoggerJavaLogger(loggerName)
+
+        // Act
+        val enabled = LogLevel.values().filter { log.isEnabled(it) }
+
+        // Assert
+        assertEquals(
+            listOf(
+                LogLevel.CONFIG,
+                LogLevel.INFO,
+                LogLevel.WARNING,
+                LogLevel.SEVERE,
+                LogLevel.CRITICAL,
+                LogLevel.FATAL,
+            ),
+            enabled,
+        )
+    }
+
+    @Test
+    fun javaLevelOverloadLogsAtTheGivenLevel() {
+        // Arrange
+        val log = KotlinLoggerJavaLogger(loggerName)
+
+        // Act
+        log.log(Level.FINER, null) { "direct" }
+
+        // Assert
+        val record = records.single()
+        assertEquals(Level.FINER, record.level)
+        assertEquals("direct", record.message)
+    }
 }
