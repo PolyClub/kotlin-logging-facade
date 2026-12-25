@@ -50,7 +50,7 @@ class KotlinLoggerSimpleTest {
     private fun text(entry: String) = entry.substringAfter('|')
 
     @Test
-    fun messageIsPrinted() {
+    fun `message is printed`() {
         // Arrange
         val log = KotlinLoggerSimple("app")
 
@@ -62,7 +62,7 @@ class KotlinLoggerSimpleTest {
     }
 
     @Test
-    fun emptyNameOmitsTheNameSegment() {
+    fun `empty name omits the name segment`() {
         // Arrange
         val log = KotlinLoggerSimple("")
 
@@ -74,7 +74,7 @@ class KotlinLoggerSimpleTest {
     }
 
     @Test
-    fun namedLoggerIncludesTheNameSegment() {
+    fun `named logger includes the name segment`() {
         // Arrange
         val log = KotlinLoggerSimple("named")
 
@@ -86,7 +86,7 @@ class KotlinLoggerSimpleTest {
     }
 
     @Test
-    fun throwableIsPrintedAfterTheMessage() {
+    fun `throwable is printed after the message`() {
         // Arrange
         val log = KotlinLoggerSimple("app")
         val cause = IllegalStateException("boom")
@@ -101,7 +101,7 @@ class KotlinLoggerSimpleTest {
     }
 
     @Test
-    fun levelsRouteToTheMatchingConsoleMethod() {
+    fun `levels route to the matching console method`() {
         // Arrange
         val log = KotlinLoggerSimple("app")
 
@@ -124,7 +124,7 @@ class KotlinLoggerSimpleTest {
     }
 
     @Test
-    fun aliasesRouteLikeTheirTargets() {
+    fun `aliases route like their targets`() {
         // Arrange
         val log = KotlinLoggerSimple("app")
 
@@ -137,7 +137,7 @@ class KotlinLoggerSimpleTest {
     }
 
     @Test
-    fun timestampIsZeroPadded() {
+    fun `timestamp is zero padded`() {
         // Arrange
         val log = KotlinLoggerSimple("app")
 
@@ -150,7 +150,7 @@ class KotlinLoggerSimpleTest {
     }
 
     @Test
-    fun isEnabledIsAlwaysTrue() {
+    fun `isEnabled is always true`() {
         // Arrange
         val log = KotlinLoggerSimple("app")
 

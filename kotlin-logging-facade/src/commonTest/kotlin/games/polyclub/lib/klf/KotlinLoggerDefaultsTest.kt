@@ -16,7 +16,7 @@ private class RecordingLogger : KotlinLogger {
 class KotlinLoggerDefaultsTest {
 
     @Test
-    fun helpersDelegateToTheirLogLevel() {
+    fun `helpers delegate to their log level`() {
         // Arrange
         val logger = RecordingLogger()
 

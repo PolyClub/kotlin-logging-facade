@@ -13,7 +13,7 @@ class KotlinLoggerFactoryTest {
     private val loggerName = "factory-test"
 
     @Test
-    fun nameFactoryCreatesAnSlf4jBackedLogger() {
+    fun `name factory creates an SLF4J backed logger`() {
         // Arrange
         val name = loggerName
 
@@ -26,7 +26,7 @@ class KotlinLoggerFactoryTest {
     }
 
     @Test
-    fun inlineNameFactoryUsesTheGivenName() {
+    fun `inline name factory uses the given name`() {
         // Arrange
         val name = loggerName
 
@@ -38,7 +38,7 @@ class KotlinLoggerFactoryTest {
     }
 
     @Test
-    fun classFactoryUsesTheQualifiedName() {
+    fun `class factory uses the qualified name`() {
         // Arrange
         val kClass = Outer.Nested::class
 
@@ -50,7 +50,7 @@ class KotlinLoggerFactoryTest {
     }
 
     @Test
-    fun inlineClassFactoryUsesTheQualifiedName() {
+    fun `inline class factory uses the qualified name`() {
         // Arrange
         val kClass = Outer.Nested::class
 
@@ -62,7 +62,7 @@ class KotlinLoggerFactoryTest {
     }
 
     @Test
-    fun classFactoryFallsBackToAppForAnonymousClasses() {
+    fun `class factory falls back to app for anonymous classes`() {
         // Arrange
         val kClass = object {}::class
 
@@ -76,7 +76,7 @@ class KotlinLoggerFactoryTest {
     }
 
     @Test
-    fun slf4jClassConstructorUsesTheJavaClassName() {
+    fun `SLF4J class constructor uses the java class name`() {
         // Arrange
         val kClass = Outer.Nested::class
 
@@ -88,7 +88,7 @@ class KotlinLoggerFactoryTest {
     }
 
     @Test
-    fun slf4jNameConstructorUsesTheGivenName() {
+    fun `SLF4J name constructor uses the given name`() {
         // Arrange
         val name = loggerName
 
@@ -100,7 +100,7 @@ class KotlinLoggerFactoryTest {
     }
 
     @Test
-    fun noArgInlineLoggerIsNamedAfterTheCallingClass() {
+    fun `no arg inline logger is named after the calling class`() {
         // Arrange
         val expected = KotlinLoggerFactoryTest::class.java.name
 
@@ -112,7 +112,7 @@ class KotlinLoggerFactoryTest {
     }
 
     @Test
-    fun noArgSlf4jLoggerIsNamedAfterTheCallingClass() {
+    fun `no arg SLF4J logger is named after the calling class`() {
         // Arrange
         val expected = KotlinLoggerFactoryTest::class.java.name
 
@@ -124,7 +124,7 @@ class KotlinLoggerFactoryTest {
     }
 
     @Test
-    fun noArgJavaLoggerIsNamedAfterTheCallingClass() {
+    fun `no arg java logger is named after the calling class`() {
         // Arrange
         val expected = KotlinLoggerFactoryTest::class.java.name
 
@@ -136,7 +136,7 @@ class KotlinLoggerFactoryTest {
     }
 
     @Test
-    fun javaLoggerNameConstructorUsesTheGivenName() {
+    fun `java logger name constructor uses the given name`() {
         // Arrange
         val name = loggerName
 

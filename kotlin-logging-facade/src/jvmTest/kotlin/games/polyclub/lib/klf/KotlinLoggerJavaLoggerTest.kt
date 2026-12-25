@@ -40,7 +40,7 @@ class KotlinLoggerJavaLoggerTest {
     }
 
     @Test
-    fun levelsMapToJavaLogging() {
+    fun `levels map to java logging`() {
         // Arrange
         val log = KotlinLoggerJavaLogger(loggerName)
 
@@ -73,7 +73,7 @@ class KotlinLoggerJavaLoggerTest {
     }
 
     @Test
-    fun warnAndErrorAreAliases() {
+    fun `warn and error are aliases`() {
         // Arrange
         val log = KotlinLoggerJavaLogger(loggerName)
 
@@ -86,7 +86,7 @@ class KotlinLoggerJavaLoggerTest {
     }
 
     @Test
-    fun passesMessageAndThrowable() {
+    fun `passes message and throwable`() {
         // Arrange
         val log = KotlinLoggerJavaLogger(loggerName)
         val cause = IllegalStateException("boom")
@@ -101,7 +101,7 @@ class KotlinLoggerJavaLoggerTest {
     }
 
     @Test
-    fun isEnabledFollowsTheLoggerLevel() {
+    fun `isEnabled follows the logger level`() {
         // Arrange
         julLogger.level = Level.WARNING
         val log = KotlinLoggerJavaLogger(loggerName)
@@ -118,7 +118,7 @@ class KotlinLoggerJavaLoggerTest {
     }
 
     @Test
-    fun messageIsNotEvaluatedWhenDisabled() {
+    fun `message is not evaluated when disabled`() {
         // Arrange
         julLogger.level = Level.WARNING
         val log = KotlinLoggerJavaLogger(loggerName)
@@ -136,7 +136,7 @@ class KotlinLoggerJavaLoggerTest {
     }
 
     @Test
-    fun classConstructorUsesQualifiedName() {
+    fun `class constructor uses qualified name`() {
         // Arrange
         val expectedName = KotlinLoggerJavaLoggerTest::class.qualifiedName
 
@@ -148,7 +148,7 @@ class KotlinLoggerJavaLoggerTest {
     }
 
     @Test
-    fun logByLevelMapsEveryLevelToJavaLogging() {
+    fun `log by level maps every level to java logging`() {
         // Arrange
         val log = KotlinLoggerJavaLogger(loggerName)
 
@@ -163,7 +163,7 @@ class KotlinLoggerJavaLoggerTest {
     }
 
     @Test
-    fun logByLevelPassesTheThrowable() {
+    fun `log by level passes the throwable`() {
         // Arrange
         val log = KotlinLoggerJavaLogger(loggerName)
         val cause = IllegalStateException("boom")
@@ -176,7 +176,7 @@ class KotlinLoggerJavaLoggerTest {
     }
 
     @Test
-    fun isEnabledMapsEveryLevelToJavaLogging() {
+    fun `isEnabled maps every level to java logging`() {
         // Arrange
         julLogger.level = Level.CONFIG
         val log = KotlinLoggerJavaLogger(loggerName)
@@ -199,7 +199,7 @@ class KotlinLoggerJavaLoggerTest {
     }
 
     @Test
-    fun javaLevelOverloadLogsAtTheGivenLevel() {
+    fun `java level overload logs at the given level`() {
         // Arrange
         val log = KotlinLoggerJavaLogger(loggerName)
 

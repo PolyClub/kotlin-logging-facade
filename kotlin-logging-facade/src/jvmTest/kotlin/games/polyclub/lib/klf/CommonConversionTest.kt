@@ -7,7 +7,7 @@ import kotlin.test.assertEquals
 class CommonConversionTest {
 
     @Test
-    fun everyLevelMapsToItsJavaLoggingLevel() {
+    fun `every level maps to its java logging level`() {
         // Arrange
         val expected = mapOf(
             LogLevel.FINEST to Level.FINEST,
@@ -29,7 +29,7 @@ class CommonConversionTest {
     }
 
     @Test
-    fun supplierDefersEvaluationUntilRequested() {
+    fun `supplier defers evaluation until requested`() {
         // Arrange
         var evaluations = 0
         val supplier = toSupplier {

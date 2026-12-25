@@ -7,7 +7,7 @@ import kotlin.test.assertTrue
 class LogLevelTest {
 
     @Test
-    fun levelsAreDeclaredFromLeastToMostSevere() {
+    fun `levels are declared from least to most severe`() {
         // Arrange
         val expected = listOf(
             LogLevel.FINEST,
@@ -29,7 +29,7 @@ class LogLevelTest {
     }
 
     @Test
-    fun severityOrderingFollowsDeclarationOrder() {
+    fun `severity ordering follows declaration order`() {
         // Arrange
         val levels = LogLevel.values().toList()
 
@@ -42,7 +42,7 @@ class LogLevelTest {
     }
 
     @Test
-    fun namesAreStable() {
+    fun `names are stable`() {
         // Arrange
         val level = LogLevel.CRITICAL
 

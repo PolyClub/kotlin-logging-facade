@@ -33,7 +33,7 @@ private fun fakeSlf4j(enabled: Set<String>): Pair<Logger, List<String>> {
 class KotlinLoggerSLF4JTest {
 
     @Test
-    fun disabledLevelsDoNotCallTheBackend() {
+    fun `disabled levels do not call the backend`() {
         // Arrange
         val (native, calls) = fakeSlf4j(enabled = emptySet())
         val log = KotlinLoggerSLF4J(native)
@@ -47,7 +47,7 @@ class KotlinLoggerSLF4JTest {
     }
 
     @Test
-    fun levelsMapToSlf4jMethods() {
+    fun `levels map to SLF4J methods`() {
         // Arrange
         val (native, calls) = fakeSlf4j(
             enabled = setOf("isTraceEnabled", "isDebugEnabled", "isInfoEnabled", "isWarnEnabled", "isErrorEnabled"),
@@ -79,7 +79,7 @@ class KotlinLoggerSLF4JTest {
     }
 
     @Test
-    fun warnAndErrorAreAliases() {
+    fun `warn and error are aliases`() {
         // Arrange
         val (native, calls) = fakeSlf4j(enabled = setOf("isWarnEnabled", "isErrorEnabled"))
         val log = KotlinLoggerSLF4J(native)
@@ -93,7 +93,7 @@ class KotlinLoggerSLF4JTest {
     }
 
     @Test
-    fun isEnabledReflectsBackendLevels() {
+    fun `isEnabled reflects backend levels`() {
         // Arrange
         val (native, _) = fakeSlf4j(enabled = setOf("isInfoEnabled"))
         val log = KotlinLoggerSLF4J(native)
@@ -110,7 +110,7 @@ class KotlinLoggerSLF4JTest {
     }
 
     @Test
-    fun finerAndConfigMapToTraceAndDebug() {
+    fun `finer and config map to trace and debug`() {
         // Arrange
         val backend = RecordingSlf4j(RecordingSlf4j.ALL_ENABLED)
         val log = KotlinLoggerSLF4J(backend.logger)
@@ -124,7 +124,7 @@ class KotlinLoggerSLF4JTest {
     }
 
     @Test
-    fun logByLevelDelegatesEveryLevel() {
+    fun `log by level delegates every level`() {
         // Arrange
         val backend = RecordingSlf4j(RecordingSlf4j.ALL_ENABLED)
         val log = KotlinLoggerSLF4J(backend.logger)
@@ -141,7 +141,7 @@ class KotlinLoggerSLF4JTest {
     }
 
     @Test
-    fun throwableReachesTheBackend() {
+    fun `throwable reaches the backend`() {
         // Arrange
         val backend = RecordingSlf4j(RecordingSlf4j.ALL_ENABLED)
         val log = KotlinLoggerSLF4J(backend.logger)
@@ -164,7 +164,7 @@ class KotlinLoggerSLF4JTest {
     }
 
     @Test
-    fun isEnabledMapsEveryLevel() {
+    fun `isEnabled maps every level`() {
         // Arrange
         val backend = RecordingSlf4j(setOf("isTraceEnabled", "isErrorEnabled"))
         val log = KotlinLoggerSLF4J(backend.logger)

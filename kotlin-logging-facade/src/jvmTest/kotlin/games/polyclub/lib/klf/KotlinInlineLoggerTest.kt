@@ -21,7 +21,7 @@ class KotlinInlineLoggerTest {
     )
 
     @Test
-    fun helpersMapEveryLevelToItsSlf4jMethod() {
+    fun `helpers map every level to its SLF4J method`() {
         // Arrange
         val backend = RecordingSlf4j(RecordingSlf4j.ALL_ENABLED)
         val log = KotlinInlineLogger(backend.logger)
@@ -45,7 +45,7 @@ class KotlinInlineLoggerTest {
     }
 
     @Test
-    fun warnAndErrorAreAliases() {
+    fun `warn and error are aliases`() {
         // Arrange
         val backend = RecordingSlf4j(RecordingSlf4j.ALL_ENABLED)
         val log = KotlinInlineLogger(backend.logger)
@@ -59,7 +59,7 @@ class KotlinInlineLoggerTest {
     }
 
     @Test
-    fun logDispatchesEveryLevelToItsSlf4jMethod() {
+    fun `log dispatches every level to its SLF4J method`() {
         // Arrange
         val backend = RecordingSlf4j(RecordingSlf4j.ALL_ENABLED)
         val log = KotlinInlineLogger(backend.logger)
@@ -75,7 +75,7 @@ class KotlinInlineLoggerTest {
     }
 
     @Test
-    fun throwableIsForwardedForEveryLevel() {
+    fun `throwable is forwarded for every level`() {
         // Arrange
         val backend = RecordingSlf4j(RecordingSlf4j.ALL_ENABLED)
         val log = KotlinInlineLogger(backend.logger)
@@ -90,7 +90,7 @@ class KotlinInlineLoggerTest {
     }
 
     @Test
-    fun missingThrowableIsForwardedAsNull() {
+    fun `missing throwable is forwarded as null`() {
         // Arrange
         val backend = RecordingSlf4j(RecordingSlf4j.ALL_ENABLED)
         val log = KotlinInlineLogger(backend.logger)
@@ -103,7 +103,7 @@ class KotlinInlineLoggerTest {
     }
 
     @Test
-    fun isEnabledMapsEveryLevelToItsBackendCheck() {
+    fun `isEnabled maps every level to its backend check`() {
         // Arrange
         val enabledByLevel = mapOf(
             LogLevel.FINEST to "isTraceEnabled",
@@ -130,7 +130,7 @@ class KotlinInlineLoggerTest {
     }
 
     @Test
-    fun ifEnabledRunsTheBlockOnlyWhenEnabled() {
+    fun `ifEnabled runs the block only when enabled`() {
         // Arrange
         val log = KotlinInlineLogger(RecordingSlf4j(setOf("isInfoEnabled")).logger)
         var infoRuns = 0
@@ -146,7 +146,7 @@ class KotlinInlineLoggerTest {
     }
 
     @Test
-    fun messageIsNotEvaluatedWhenTheLevelIsDisabled() {
+    fun `message is not evaluated when the level is disabled`() {
         // Arrange
         val backend = RecordingSlf4j(emptySet())
         val log = KotlinInlineLogger(backend.logger)
@@ -166,7 +166,7 @@ class KotlinInlineLoggerTest {
     }
 
     @Test
-    fun messageIsEvaluatedExactlyOnceWhenEnabled() {
+    fun `message is evaluated exactly once when enabled`() {
         // Arrange
         val backend = RecordingSlf4j(RecordingSlf4j.ALL_ENABLED)
         val log = KotlinInlineLogger(backend.logger)

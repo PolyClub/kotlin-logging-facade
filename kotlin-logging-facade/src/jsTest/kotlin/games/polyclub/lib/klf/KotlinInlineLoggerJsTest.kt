@@ -18,7 +18,7 @@ private class CapturingLogger : KotlinLogger {
 class KotlinInlineLoggerJsTest {
 
     @Test
-    fun isEnabledIsAlwaysTrue() {
+    fun `isEnabled is always true`() {
         // Arrange
         val log = KotlinInlineLogger(CapturingLogger())
 
@@ -30,7 +30,7 @@ class KotlinInlineLoggerJsTest {
     }
 
     @Test
-    fun ifEnabledAlwaysRunsTheBlock() {
+    fun `ifEnabled always runs the block`() {
         // Arrange
         val log = KotlinInlineLogger(CapturingLogger())
         var runs = 0
@@ -43,7 +43,7 @@ class KotlinInlineLoggerJsTest {
     }
 
     @Test
-    fun helpersDelegateToTheirLogLevel() {
+    fun `helpers delegate to their log level`() {
         // Arrange
         val delegate = CapturingLogger()
         val log = KotlinInlineLogger(delegate)
@@ -73,7 +73,7 @@ class KotlinInlineLoggerJsTest {
     }
 
     @Test
-    fun throwableAndMessageReachTheDelegate() {
+    fun `throwable and message reach the delegate`() {
         // Arrange
         val delegate = CapturingLogger()
         val log = KotlinInlineLogger(delegate)
@@ -89,7 +89,7 @@ class KotlinInlineLoggerJsTest {
     }
 
     @Test
-    fun messageIsEvaluatedExactlyOnce() {
+    fun `message is evaluated exactly once`() {
         // Arrange
         val log = KotlinInlineLogger(CapturingLogger())
         var evaluations = 0
@@ -105,7 +105,7 @@ class KotlinInlineLoggerJsTest {
     }
 
     @Test
-    fun factoryCreatesALoggerWithTheGivenName() {
+    fun `factory creates a logger with the given name`() {
         // Arrange
         val name = "factory-js"
 
@@ -118,7 +118,7 @@ class KotlinInlineLoggerJsTest {
     }
 
     @Test
-    fun loggerFactoryCreatesASimpleLogger() {
+    fun `logger factory creates a simple logger`() {
         // Arrange
         val name = "factory-js-logger"
 
