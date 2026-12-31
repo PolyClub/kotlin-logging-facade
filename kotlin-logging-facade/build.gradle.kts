@@ -7,7 +7,7 @@ plugins {
 }
 
 group = "games.polyclub.lib"
-version = "2.1.0-SNAPSHOT"
+version = "2.1.0"
 
 val polyclubNexusReleaseUrl: String? by rootProject
 val polyclubNexusSnapshotUrl: String? by rootProject
