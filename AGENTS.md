@@ -2,6 +2,12 @@
 
 Kotlin Multiplatform logging facade for the JVM and JS.
 
+## Commits and pull requests
+
+- Do not credit AI tools in commits, pull requests or branch names. This applies to every tool, to people and to agents: no AI `Co-Authored-By`, no "Generated with" and no session links.
+- The author is the person who made or asked for the change. `Co-Authored-By` is still fine for people.
+- Some tools add this credit on their own. Turn it off in their settings, and check the message with `git log -1` before you push.
+
 ## Changelog
 
 [CHANGELOG.md](CHANGELOG.md) follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/). It is written in English.
